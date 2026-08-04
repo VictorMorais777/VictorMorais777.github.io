@@ -99,7 +99,6 @@ body {
     text-align: left;
 }
 
-
 .carreira {
     padding: 80px 20px;
     background: #111;
@@ -161,7 +160,6 @@ body {
     color: yellow;
 }
 
-
 .habilidades {
     padding: 80px 20px;
 }
@@ -195,7 +193,6 @@ body {
     transform: translateY(-6px);
     background: #222;
 }
-
 
 .projetos {
     padding: 80px 20px;
@@ -251,15 +248,15 @@ body {
 }
 
 .projeto-card a {
-    display: inline-block;
-    margin-top: 15px;
+    display: block;
+    width: fit-content;
+    margin: 15px auto 0;
     background: yellow;
     color: black;
     padding: 8px 15px;
     border-radius: 5px;
     text-decoration: none;
 }
-
 
 .certificacoes {
     padding: 80px 20px;
@@ -287,8 +284,9 @@ body {
 }
 
 .certificacoes-card a {
-    display: inline-block;
-    margin-top: 15px;
+    display: block;
+    width: fit-content;
+    margin: 15px auto 0;
     background: yellow;
     color: black;
     padding: 8px 15px;
