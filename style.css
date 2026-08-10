@@ -423,3 +423,163 @@ body {
 .timeline-item.reveal {
     transform: translateY(45px) scale(0.97);
 }
+
+@media (max-width: 768px) {
+
+    body {
+        padding-top: 100px;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 12px 20px;
+        gap: 10px;
+        row-gap: 10px;
+    }
+
+    .logo {
+        font-size: 16px;
+        order: 1;
+        flex: 1;
+        text-align: left;
+    }
+
+    #theme-toggle {
+        order: 2;
+        margin-left: 0;
+    }
+
+    .menu {
+        order: 3;
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 18px;
+        font-size: 14px;
+    }
+
+   
+    .foto-perfil img {
+        width: 110px;
+        height: 110px;
+    }
+
+    .nome {
+        font-size: 22px;
+        padding: 0 15px;
+    }
+
+    #about,
+    .carreira,
+    .habilidades,
+    .projetos,
+    .certificacoes,
+    .contato {
+        padding: 50px 16px;
+    }
+
+    #about .about-content {
+        text-align: left;
+    }
+
+    #about .about-content p {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .ptable {
+        width: 100%;
+    }
+
+    .timeline::before {
+        left: 20px;
+        transform: none;
+    }
+
+    .timeline-item {
+        flex-direction: column;
+        padding-left: 45px;
+        margin-bottom: 35px;
+    }
+
+    .timeline-item::before {
+        left: 20px;
+        transform: none;
+    }
+
+    .timeline-date {
+        width: 100%;
+        text-align: left;
+        padding-right: 0;
+        margin-bottom: 8px;
+        font-size: 14px;
+    }
+
+    .timeline-content {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .skills-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        max-width: 100%;
+    }
+
+    .skill-card {
+        padding: 18px;
+    }
+
+    .skill-card i {
+        font-size: 32px;
+    }
+
+    .skill-card p {
+        font-size: 14px;
+        margin: 8px 0 0;
+    }
+
+    .projeto-card {
+        min-width: 82vw;
+        max-width: 82vw;
+        padding: 20px;
+    }
+
+    .certificacoes-card {
+        min-width: 78vw;
+        padding: 20px;
+    }
+
+    .certificacoes-card h3 {
+        font-size: 16px;
+    }
+
+    .contato-links a {
+        display: block;
+        margin: 10px auto;
+        max-width: 220px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .menu {
+        gap: 8px 14px;
+        font-size: 13px;
+    }
+
+    .nome {
+        font-size: 19px;
+    }
+
+    .skills-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .projeto-card,
+    .certificacoes-card {
+        min-width: 88vw;
+    }
+}
