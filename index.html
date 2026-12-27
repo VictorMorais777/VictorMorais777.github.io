@@ -36,7 +36,6 @@
   p{color:var(--text-dim); max-width:62ch;}
   .tag{display:inline-flex; align-items:center; font-family:var(--mono); font-size:.78rem; padding:4px 10px; border:1px solid var(--border); border-radius:5px; color:var(--text-dim); background:var(--surface);}
 
-  /* nav */
   header{position:sticky; top:0; z-index:20; background:rgba(13,17,23,.85); backdrop-filter:blur(8px); border-bottom:1px solid var(--border);}
   nav{display:flex; align-items:center; justify-content:space-between; padding:18px 24px; max-width:1040px; margin:0 auto;}
   .logo{font-family:var(--mono); font-weight:700; font-size:1.05rem;}
@@ -53,7 +52,6 @@
     .nav-toggle{display:block;}
   }
 
-  /* hero */
   .hero{padding:88px 0 96px; display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center;}
   @media (max-width:860px){ .hero{grid-template-columns:1fr; padding-top:56px;} }
   .eyebrow{font-family:var(--mono); color:var(--teal); font-size:.88rem; margin-bottom:14px;}
@@ -75,21 +73,22 @@
   .code-card pre{padding:20px; overflow-x:auto; color:var(--text-dim);}
   .code-card .k{color:var(--code-k);} .code-card .s{color:var(--teal);} .code-card .n{color:var(--amber);}
 
-  /* marquee */
   .marquee-wrap{border-top:1px solid var(--border); border-bottom:1px solid var(--border); overflow:hidden; background:var(--surface);}
   .marquee{display:flex; gap:48px; white-space:nowrap; padding:18px 0; animation:scroll 28s linear infinite; font-family:var(--mono); color:var(--text-dim); font-size:.92rem;}
   .marquee span{color:var(--text);}
   @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
   @media (prefers-reduced-motion:reduce){ .marquee{animation:none;} }
 
-  /* about */
+  .sobre-grid{display:grid; grid-template-columns:150px 1fr; gap:36px; align-items:start;}
+  .sobre-foto{width:150px; height:150px; object-fit:cover; border-radius:10px; border:2px solid var(--amber); overflow:hidden; background:var(--surface);}
+  .sobre-grid p{max-width:62ch;}
+  @media (max-width:600px){ .sobre-grid{grid-template-columns:1fr; justify-items:start;} }
   .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:48px;}
   @media (max-width:760px){ .about-grid{grid-template-columns:1fr;} }
   .skill-group{margin-bottom:18px;}
   .skill-group h3{font-size:.82rem; color:var(--text-dim); text-transform:none; margin-bottom:10px; font-weight:500;}
   .skill-tags{display:flex; flex-wrap:wrap; gap:8px;}
 
-  /* timeline */
   .timeline{position:relative; padding-left:28px; border-left:2px solid var(--border);}
   .t-item{position:relative; padding-bottom:36px;}
   .t-item:last-child{padding-bottom:0;}
@@ -98,7 +97,6 @@
   .t-role{font-weight:700; font-size:1.05rem;}
   .t-org{color:var(--text-dim); font-size:.92rem; margin-bottom:6px;}
 
-  /* projects */
   .proj-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
   @media (max-width:760px){ .proj-grid{grid-template-columns:1fr;} }
   .proj-card{background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:26px; display:flex; flex-direction:column; gap:14px; transition:border-color .15s;}
@@ -108,12 +106,10 @@
   .proj-tags{display:flex; flex-wrap:wrap; gap:6px;}
   .proj-link{font-family:var(--mono); font-size:.85rem; color:var(--accent); margin-top:auto;}
 
-  /* certs */
   .cert-list{display:grid; gap:12px;}
   .cert-item{display:flex; justify-content:space-between; align-items:center; gap:16px; padding:16px 20px; background:var(--surface); border:1px solid var(--border); border-radius:8px;}
   .cert-item a{font-family:var(--mono); font-size:.85rem; color:var(--teal); white-space:nowrap;}
 
-  /* contact */
   .contact-box{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:56px 40px; text-align:center;}
   .contact-box h2{margin-bottom:14px;}
   .contact-links{display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin-top:28px;}
@@ -183,12 +179,15 @@
 
   <section id="sobre" class="wrap">
     <h2>Sobre <span>mim</span></h2>
-    <p style="max-width:70ch;">
-      Estou no 6º semestre de Engenharia de Software na UMC, com experiência prática em Java e Spring Boot
-      construindo APIs e aplicações estruturadas. Recentemente completei uma formação intensiva em front-end,
-      desenvolvendo um clone do Airbnb com Next.js e React. Profissionalmente, atuo na área administrativa
-      logística, o que reforçou minha atenção a detalhes e organização com dados críticos.
-    </p>
+    <div class="sobre-grid">
+      <img class="sobre-foto" src="IMG/foto.jpg" alt="João Victor da Silva de Morais">
+      <p>
+        Estou no 6º semestre de Engenharia de Software na UMC, com experiência prática em Java e Spring Boot
+        construindo APIs e aplicações estruturadas. Recentemente completei uma formação intensiva em front-end,
+        desenvolvendo um clone do Airbnb com Next.js e React. Profissionalmente, atuo na área administrativa
+        logística, o que reforçou minha atenção a detalhes e organização com dados críticos.
+      </p>
+    </div>
   </section>
 
   <section id="habilidades" class="wrap">
