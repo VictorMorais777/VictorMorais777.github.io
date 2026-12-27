@@ -1,215 +1,397 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfólio João Victor da Silva de Morais</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>João Victor Morais — Desenvolvedor Full Stack</title>
+<meta name="claude:search" content="Portfólio pessoal escuro (com alternância para tema claro) de João Victor da Silva de Morais, desenvolvedor Full Stack Java/Spring e React/Next.js. Hero com bloco de código estilo editor, stack rolando em marquee, seções de sobre, habilidades, trajetória profissional em timeline, projetos (Sistema de Academia, Consultório Médico, Airbnb Clone, Conversor de Arquivos, Adega, IA e agentes), certificações e contato. Visual tipo editor de código/terminal, tons âmbar e verde-água.">
+<meta name="description" content="Portfólio de João Victor da Silva de Morais, desenvolvedor Full Stack (Java/Spring, React/Next.js) e estudante de Engenharia de Software.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d1117; --surface:#151b23; --surface-2:#1b232d; --border:#262e39;
+    --text:#e6edf3; --text-dim:#8b949e;
+    --amber:#f2a65a; --teal:#4fc8b0;
+    --mono:'JetBrains Mono', ui-monospace, monospace;
+    --sans:'Inter', system-ui, sans-serif;
+    --code-k:#79c0ff;
+  }
+  body.light-mode{
+    --bg:#f7f5f0; --surface:#ffffff; --surface-2:#f1efe6;
+    --border:#e0ddd2; --text:#14171c; --text-dim:#565f6c;
+    --amber:#c9711a; --teal:#13836f; --code-k:#1f6feb;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--text); font-family:var(--sans); line-height:1.6; font-size:16px; transition:background .2s, color .2s;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 24px;}
+  section{padding:96px 0;}
+  h1,h2,h3{font-family:var(--mono); font-weight:700; line-height:1.15;}
+  h2{font-size:clamp(1.5rem,3vw,2.1rem); margin-bottom:40px; letter-spacing:-0.01em;}
+  h2 span{color:var(--amber);}
+  p{color:var(--text-dim); max-width:62ch;}
+  .tag{display:inline-flex; align-items:center; font-family:var(--mono); font-size:.78rem; padding:4px 10px; border:1px solid var(--border); border-radius:5px; color:var(--text-dim); background:var(--surface);}
+
+  /* nav */
+  header{position:sticky; top:0; z-index:20; background:rgba(13,17,23,.85); backdrop-filter:blur(8px); border-bottom:1px solid var(--border);}
+  nav{display:flex; align-items:center; justify-content:space-between; padding:18px 24px; max-width:1040px; margin:0 auto;}
+  .logo{font-family:var(--mono); font-weight:700; font-size:1.05rem;}
+  .logo span{color:var(--amber);}
+  .nav-links{display:flex; gap:28px; font-size:.92rem;}
+  .nav-links a{color:var(--text-dim); transition:color .15s;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-toggle{display:none; background:none; border:none; color:var(--text); font-size:1.4rem; cursor:pointer;}
+  .theme-toggle{background:var(--surface); border:1px solid var(--border); color:var(--text); width:36px; height:36px; border-radius:7px; font-size:1rem; cursor:pointer; display:flex; align-items:center; justify-content:center; margin-left:16px;}
+  .theme-toggle:hover{border-color:var(--text-dim);}
+  @media (max-width:720px){
+    .nav-links{position:fixed; inset:60px 0 auto 0; background:var(--bg); border-bottom:1px solid var(--border); flex-direction:column; padding:20px 24px; gap:16px; display:none;}
+    .nav-links.open{display:flex;}
+    .nav-toggle{display:block;}
+  }
+
+  /* hero */
+  .hero{padding:88px 0 96px; display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center;}
+  @media (max-width:860px){ .hero{grid-template-columns:1fr; padding-top:56px;} }
+  .eyebrow{font-family:var(--mono); color:var(--teal); font-size:.88rem; margin-bottom:14px;}
+  .hero h1{font-size:clamp(2rem,4.4vw,2.9rem); margin-bottom:10px;}
+  .hero .role{font-family:var(--sans); font-weight:600; font-size:1.15rem; color:var(--amber); margin-bottom:18px;}
+  .hero p{margin-bottom:28px;}
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:28px;}
+  .btn{font-family:var(--mono); font-size:.9rem; padding:12px 20px; border-radius:6px; border:1px solid var(--border); transition:border-color .15s, background .15s;}
+  .btn-primary{background:var(--amber); color:#1a1205; border-color:var(--amber); font-weight:700;}
+  .btn-primary:hover{background:#ffb968;}
+  .btn-ghost{color:var(--text);}
+  .btn-ghost:hover{border-color:var(--text-dim);}
+  .social-row{display:flex; gap:18px; font-size:.88rem; color:var(--text-dim);}
+  .social-row a:hover{color:var(--teal);}
+
+  .code-card{background:var(--surface); border:1px solid var(--border); border-radius:10px; overflow:hidden; font-family:var(--mono); font-size:.86rem;}
+  .code-card .bar{display:flex; gap:7px; padding:11px 14px; border-bottom:1px solid var(--border);}
+  .code-card .dot{width:10px; height:10px; border-radius:50%;}
+  .code-card pre{padding:20px; overflow-x:auto; color:var(--text-dim);}
+  .code-card .k{color:var(--code-k);} .code-card .s{color:var(--teal);} .code-card .n{color:var(--amber);}
+
+  /* marquee */
+  .marquee-wrap{border-top:1px solid var(--border); border-bottom:1px solid var(--border); overflow:hidden; background:var(--surface);}
+  .marquee{display:flex; gap:48px; white-space:nowrap; padding:18px 0; animation:scroll 28s linear infinite; font-family:var(--mono); color:var(--text-dim); font-size:.92rem;}
+  .marquee span{color:var(--text);}
+  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+  @media (prefers-reduced-motion:reduce){ .marquee{animation:none;} }
+
+  /* about */
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:48px;}
+  @media (max-width:760px){ .about-grid{grid-template-columns:1fr;} }
+  .skill-group{margin-bottom:18px;}
+  .skill-group h3{font-size:.82rem; color:var(--text-dim); text-transform:none; margin-bottom:10px; font-weight:500;}
+  .skill-tags{display:flex; flex-wrap:wrap; gap:8px;}
+
+  /* timeline */
+  .timeline{position:relative; padding-left:28px; border-left:2px solid var(--border);}
+  .t-item{position:relative; padding-bottom:36px;}
+  .t-item:last-child{padding-bottom:0;}
+  .t-item::before{content:''; position:absolute; left:-34px; top:4px; width:10px; height:10px; border-radius:50%; background:var(--amber); box-shadow:0 0 0 4px var(--bg);}
+  .t-date{font-family:var(--mono); color:var(--teal); font-size:.82rem; margin-bottom:4px;}
+  .t-role{font-weight:700; font-size:1.05rem;}
+  .t-org{color:var(--text-dim); font-size:.92rem; margin-bottom:6px;}
+
+  /* projects */
+  .proj-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
+  @media (max-width:760px){ .proj-grid{grid-template-columns:1fr;} }
+  .proj-card{background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:26px; display:flex; flex-direction:column; gap:14px; transition:border-color .15s;}
+  .proj-card:hover{border-color:var(--accent,var(--amber));}
+  .proj-icon{width:40px; height:40px; border-radius:8px; display:flex; align-items:center; justify-content:center; background:color-mix(in srgb, var(--accent) 16%, transparent); color:var(--accent);}
+  .proj-card h3{font-family:var(--sans); font-size:1.08rem; font-weight:700; color:var(--text);}
+  .proj-tags{display:flex; flex-wrap:wrap; gap:6px;}
+  .proj-link{font-family:var(--mono); font-size:.85rem; color:var(--accent); margin-top:auto;}
+
+  /* certs */
+  .cert-list{display:grid; gap:12px;}
+  .cert-item{display:flex; justify-content:space-between; align-items:center; gap:16px; padding:16px 20px; background:var(--surface); border:1px solid var(--border); border-radius:8px;}
+  .cert-item a{font-family:var(--mono); font-size:.85rem; color:var(--teal); white-space:nowrap;}
+
+  /* contact */
+  .contact-box{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:56px 40px; text-align:center;}
+  .contact-box h2{margin-bottom:14px;}
+  .contact-links{display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin-top:28px;}
+
+  footer{padding:32px 0; text-align:center; color:var(--text-dim); font-size:.85rem; border-top:1px solid var(--border);}
+</style>
 </head>
+<body>
 
-<body id="fundo">
-
-    <nav class="navbar">
-        <button id="theme-toggle">🌙</button>
-        <div class="logo">
-            João Victor da Silva de Morais
-        </div>
-
-        <ul class="menu">
-            <li><a href="#sobre">Sobre</a></li>
-            <li><a href="#carreira">Carreira</a></li>
-            <li><a href="#habilidades">Habilidades</a></li>
-            <li><a href="#projetos">Projetos</a></li>
-            <li><a href="#certificacoes">Certificações</a></li>
-            <li><a href="#contato">Contato</a></li>
-            
-        </ul>
-    </nav>
-
-    
-    <div class="foto-perfil">
-        <img src="IMG/foto.jpg" alt="Victor Morais">
+<header>
+  <nav>
+    <a href="#top" class="logo">&lt;<span>VM</span>/&gt;</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#sobre">Sobre</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#trajetoria">Trajetória</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#certificacoes">Certificações</a>
+      <a href="#contato">Contato</a>
     </div>
-
-    <h4 class="nome">João Victor da Silva de Morais</h4>
-
-   
-<section id="sobre">
-    <div class="about-content">
-        <h2>Sobre mim</h2>
-
-        <p>
-            Atualmente estou no 6º semestre de Engenharia de Software pela UMC, com foco no desenvolvimento de sistemas e na construção de soluções reais. Tenho aprofundado meus conhecimentos em Inteligência Artificial e Gestão de Projetos, ampliando minha visão tanto técnica quanto estratégica no desenvolvimento de software.
-        </p>
-
-        <p>
-            Possuo experiência prática com Java e Spring Boot, desenvolvendo APIs e estruturando aplicações seguindo boas práticas de mercado. Também trabalho com bancos de dados relacionais (MySQL) e versionamento com Git, sempre priorizando código limpo, organizado e escalável.
-        </p>
-
-        <p>
-            Ao longo da minha formação, desenvolvi projetos relevantes, como um sistema completo de gestão de academia, onde implementei automações como verificação de inadimplência utilizando o padrão Decorator, além de validações de segurança e testes automatizados. Também desenvolvi um sistema de consulta médica com Java e MySQL, focado na organização e eficiência no atendimento.
-        </p>
-
-        <p>
-            Recentemente, finalizei uma formação intensiva em Front-end, desenvolvendo um clone do Airbnb com Next.js e React, utilizando arquitetura baseada em componentes reutilizáveis, consumo de APIs e organização em camadas.
-        </p>
-
-        <p>
-            Profissionalmente, atuo na área administrativa logística, lidando com dados, relatórios e controle de processos, o que fortaleceu minha organização, atenção aos detalhes e responsabilidade com informações críticas. Também possuo experiência com atendimento ao cliente, desenvolvendo comunicação e capacidade de trabalhar sob pressão.
-        </p>
-
-        <p>
-            Meu diferencial está na combinação entre base técnica sólida, visão prática e rápida capacidade de aprendizado, conseguindo transitar entre diferentes áreas do desenvolvimento e construir soluções que geram impacto real.
-        </p>
+    <div style="display:flex; align-items:center;">
+      <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro/escuro">🌙</button>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu">☰</button>
     </div>
-</section>
-   
-    <section id="carreira" class="carreira">
-        <h4>Carreira Profissional</h4>
+  </nav>
+</header>
 
-        <div class="timeline">
+<main id="top">
+  <section class="hero wrap">
+    <div>
+      <div class="eyebrow">// oi, eu sou</div>
+      <h1>João Victor da Silva de Morais</h1>
+      <div class="role">Desenvolvedor Full Stack — Java/Spring &amp; React</div>
+      <p>Construo sistemas que resolvem problemas reais: da gestão de uma academia ao controle de estoque de uma adega. Hoje equilibro faculdade, trabalho na área logística e projetos freelance.</p>
+      <div class="cta-row">
+        <a href="#projetos" class="btn btn-primary">Ver projetos</a>
+        <a href="#contato" class="btn btn-ghost">Falar comigo</a>
+      </div>
+      <div class="social-row">
+        <a href="https://github.com/VictorMorais777" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/joão-victor-da-silva-de-morais" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:joaovictrr6@gmail.com">E-mail</a>
+      </div>
+    </div>
+    <div class="code-card">
+      <div class="bar">
+        <div class="dot" style="background:#ff5f56"></div>
+        <div class="dot" style="background:#ffbd2e"></div>
+        <div class="dot" style="background:#27c93f"></div>
+      </div>
+      <pre><span class="k">const</span> victor = {
+  curso: <span class="s">"Eng. de Software"</span>,
+  instituicao: <span class="s">"UMC"</span>,
+  semestre: <span class="n">6</span>,
+  foco: [<span class="s">"Java"</span>, <span class="s">"Spring"</span>, <span class="s">"React"</span>],
+  modo: <span class="s">"resolve problemas reais"</span>
+};</pre>
+    </div>
+  </section>
 
-            <div class="timeline-item hidden">
-                <div class="timeline-date">Jan 2023 - Jun 2023</div>
-                <div class="timeline-content">
-                    <h4>Vendedor</h4>
-                    <h5>Lojas Brasil</h5>
-                    <p>Atendimento ao cliente e organização de estoque.</p>
-                </div>
-            </div>
+  <div class="marquee-wrap">
+    <div class="marquee">
+      <span>Java</span>·Spring Boot·<span>MySQL</span>·PostgreSQL·<span>Python</span>·Scikit-Learn·<span>JavaScript</span>·TypeScript·<span>React</span>·Next.js·<span>Node.js</span>·JavaFX·<span>SQLite</span>·Git
+      <span>Java</span>·Spring Boot·<span>MySQL</span>·PostgreSQL·<span>Python</span>·Scikit-Learn·<span>JavaScript</span>·TypeScript·<span>React</span>·Next.js·<span>Node.js</span>·JavaFX·<span>SQLite</span>·Git
+    </div>
+  </div>
 
-            <div class="timeline-item hidden">
-                <div class="timeline-date">Dez 2023 - Ago 2024</div>
-                <div class="timeline-content">
-                    <h4>Caixa</h4>
-                    <h5>Miatto Gelateria</h5>
-                    <p>Operação de pagamentos e fechamento de caixa.</p>
-                </div>
-            </div>
+  <section id="sobre" class="wrap">
+    <h2>Sobre <span>mim</span></h2>
+    <p style="max-width:70ch;">
+      Estou no 6º semestre de Engenharia de Software na UMC, com experiência prática em Java e Spring Boot
+      construindo APIs e aplicações estruturadas. Recentemente completei uma formação intensiva em front-end,
+      desenvolvendo um clone do Airbnb com Next.js e React. Profissionalmente, atuo na área administrativa
+      logística, o que reforçou minha atenção a detalhes e organização com dados críticos.
+    </p>
+  </section>
 
-            <div class="timeline-item hidden">
-                <div class="timeline-date">2024 - Atual</div>
-                <div class="timeline-content">
-                    <h4>Assistente Administrativo</h4>
-                    <h5>SS Armazéns</h5>
-                    <p>Controle de planilhas e suporte logístico.</p>
-                </div>
-            </div>
-
+  <section id="habilidades" class="wrap">
+    <h2>Habilidades</h2>
+    <div class="about-grid">
+      <div class="skill-group">
+        <h3>Backend</h3>
+        <div class="skill-tags">
+          <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">MySQL</span>
+          <span class="tag">PostgreSQL</span><span class="tag">SQLite</span><span class="tag">Node.js</span><span class="tag">POO</span><span class="tag">JUnit</span>
         </div>
-    </section>
-
-    <section id="habilidades" class="habilidades">
-   
-   <div class="skills-container">
-
-    <div class="skill-card"><i class="fa-brands fa-java"></i><p>Java</p></div>
-    <div class="skill-card"><i class="fa-solid fa-database"></i><p>MySQL</p></div>
-    <div class="skill-card"><i class="fa-brands fa-html5"></i><p>HTML</p></div>
-    <div class="skill-card"><i class="fa-brands fa-css3-alt"></i><p>CSS</p></div>
-    <div class="skill-card"><i class="fa-brands fa-python"></i><p>Python</p></div>
-
-   
-    <div class="skill-card"><i class="fa-brands fa-js"></i><p>JavaScript</p></div>
-    <div class="skill-card"><i class="fa-solid fa-code"></i><p>TypeScript</p></div>
-
-   
-    <div class="skill-card"><i class="fa-brands fa-react"></i><p>React</p></div>
-
-    <div class="skill-card"><i class="fa-solid fa-diagram-project"></i><p>POO</p></div>
-    <div class="skill-card"><i class="fa-solid fa-people-group"></i><p>Equipe</p></div>
-
-    
-    <div class="skill-card"><i class="fa-solid fa-code"></i><p>Next.js</p></div>
-    <div class="skill-card"><i class="fa-solid fa-leaf"></i><p>Spring</p></div>
-
-</div>
-</section>
-   
-    <section id="projetos" class="projetos">
-        <h2>Projetos</h2>
-
-        <div class="projetos-container">
-
-            <div class="projeto-card">
-                <h3>Sistema De Academia</h3>
-                <small>Java • Spring • MySQL • JUnit</small>
-                <p>        Sistema web completo para gestão de academia desenvolvido em Java Web, aplicando padrões de projeto como Command, Decorator e Builder. Possui controle de alunos, treinos e pagamentos, com automação de verificação de inadimplência, foco em segurança (SQL Injection, XSS) e testes com JUnit.
-</p>
-                <a href="https://github.com/VictorMorais777/Sistema-Academia" target="_blank">Ver Projeto</a>
-            </div>
-
-            <div class="projeto-card">
-                <h3>Sistema de Gerenciamento para Consultório Medico</h3>
-                <small>Java • Spring • MySQL </small>
-                <p>Cadastro com MySQLSistema desenvolvido em Java com integração ao MySQL para gerenciamento de pacientes, consultas e organização do atendimento. Focado em estrutura de dados eficiente, persistência segura e melhoria no fluxo de informações clínicas.</p>
-                <a href="https://github.com/VictorMorais777/Sistema-de-Consulta-Medica" target="_blank">Ver Projeto</a>
-            </div>
-
-            <div class="projeto-card">
-                <h3>Airbnb</h3>
-                <small>Next.js • React • TypeScript • Tailwind</small>
-                <p>Clone completo do Airbnb desenvolvido com Next.js, React e TypeScript, utilizando arquitetura baseada em componentes reutilizáveis, consumo de API REST e layout responsivo com Tailwind CSS. Projeto focado em boas práticas de front-end moderno e organização em camadas.</p>
-                <a href="https://github.com/VictorMorais777/Airbnb" target="_blank">Ver Projeto</a>
-            </div>
-
-            <div class="projeto-card">
-                <h3>Conversor De Arquivos</h3>
-                <small>Java • JavaFX • LibreOffice • Maven </small>
-                <p>Conversor de arquivos desktop desenvolvido em Java e JavaFX, com conversão entre PDF, Word, Excel, PowerPoint e imagens via LibreOffice headless e Apache PDFBox, detecção automática de formato com Apache Tika e empacotamento nativo via jpackage. Projeto focado em resolver um problema real de uso interno, com atenção a robustez de processos externos, validação de arquivos e distribuição via instalador Windows.</p>
-                <a href="https://github.com/VictorMorais777/conversor-arquivos" target="_blank">Ver Projeto</a>
-            </div>
-
-            <div class="projeto-card">
-                <h3>Sistema de Gerenciamento de Adega - Freelance</h3>
-                <small>Java • JavaFX • Maven • SQLite</small>
-                <p>Sistema de gestão para adega/bar desenvolvido em Java, com interface desktop em JavaFX, persistência local via SQLite e fluxo completo de vendas (copo e garrafa) com controle de estoque e múltiplas formas de pagamento (dinheiro, débito, crédito e Pix). Projeto freelance focado em arquitetura em camadas (repositórios, regras de negócio e interface), com planos de evolução para padrões de projeto como Decorator e distribuição via instalador Windows.</p>
-                <a href="https://github.com/VictorMorais777/sistema-adega-freela" target="_blank">Ver Projeto</a>
-            </div>
-
+      </div>
+      <div class="skill-group">
+        <h3>Frontend</h3>
+        <div class="skill-tags">
+          <span class="tag">React</span><span class="tag">Next.js</span><span class="tag">TypeScript</span>
+          <span class="tag">JavaScript</span><span class="tag">HTML/CSS</span><span class="tag">Tailwind</span>
         </div>
-    </section>
-
-    <section id="certificacoes" class="certificacoes">
-        <h2>Certificações</h2>
-
-        <div class="certificacoes-container">
-
-            <div class="certificacoes-card">
-                <h3>Web Frontend Completo: HTML, CSS, JS, TS, React e Next 2026</h3>
-                <a href="IMG/webfront.jpg" target="_blank">Ver Certificado</a>
-            </div>
-
-            <div class="certificacoes-card">
-                <h3>INTRODUÇÃO À ANÁLISE DE DADOS - MICROSOFT POWER BI</h3>
-                <a href="IMG/dadospower.jpg" target="_blank">Ver Certificado</a>
-            </div>
-
-            <div class="certificacoes-card">
-                <h3>MICROSOFT EXCEL 2016 - AVANÇADO</h3>
-                <a href="IMG/microexcel.jpg" target="_blank">Ver Certificado</a>
-            </div>
-
-            <div class="certificacoes-card">
-                <h3>Java COMPLETO Programação Orientada a Objetos + Projetos</h3>
-                <a href="IMG/certificadoJava.png" target="_blank">Ver Certificado</a>
-            </div>
-
+      </div>
+      <div class="skill-group">
+        <h3>Dados &amp; IA</h3>
+        <div class="skill-tags">
+          <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Scikit-Learn</span>
+          <span class="tag">Matplotlib</span><span class="tag">SVM</span><span class="tag">Google Gemini API</span>
         </div>
-    </section>
-
-    <section id="contato" class="contato">
-        <h2>Contato</h2>
-
-        <div class="contato-links">
-            <a href="mailto:joaovictrr6@gmail.com">Email</a>
-            <a href="https://github.com/VictorMorais777" target="_blank">GitHub</a>
+      </div>
+      <div class="skill-group">
+        <h3>Outros</h3>
+        <div class="skill-tags">
+          <span class="tag">JavaFX</span><span class="tag">Git</span><span class="tag">Trabalho em equipe</span>
         </div>
-    </section>
+      </div>
+      <div class="skill-group">
+        <h3>Ferramentas</h3>
+        <div class="skill-tags">
+          <span class="tag">Power BI</span><span class="tag">Excel</span><span class="tag">Word</span>
+          <span class="tag">PowerPoint</span><span class="tag">Pacote Office</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <script src="script.js"></script>
+  <section id="trajetoria" class="wrap">
+    <h2>Trajetória <span>profissional</span></h2>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-date">2024 — 2026</div>
+        <div class="t-role">Assistente Administrativo</div>
+        <div class="t-org">CNAGA Armazéns Gerais Alfandegados</div>
+        <p>Controle de planilhas e suporte logístico, com atenção a dados e processos críticos.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-date">Dez 2023 — Ago 2024</div>
+        <div class="t-role">Caixa</div>
+        <div class="t-org">Miatto Gelateria</div>
+        <p>Operação de pagamentos e fechamento de caixa.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-date">Jan 2023 — Jun 2023</div>
+        <div class="t-role">Vendedor</div>
+        <div class="t-org">Lojas Brasil</div>
+        <p>Atendimento ao cliente e organização de estoque.</p>
+      </div>
+    </div>
+  </section>
 
+  <section id="projetos" class="wrap">
+    <h2>Projetos <span>selecionados</span></h2>
+    <div class="proj-grid">
+
+      <div class="proj-card" style="--accent:#f2a65a">
+        <div class="proj-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 20V10M12 20V4M18 20v-7"/></svg>
+        </div>
+        <h3>Sistema de Academia</h3>
+        <p>Gestão completa de alunos, treinos e pagamentos, com padrões Command, Decorator e Builder, verificação automática de inadimplência e testes com JUnit.</p>
+        <div class="proj-tags"><span class="tag">Java</span><span class="tag">Spring</span><span class="tag">MySQL</span><span class="tag">JUnit</span></div>
+        <a class="proj-link" href="https://github.com/VictorMorais777/Sistema-Academia" target="_blank" rel="noopener">Ver código →</a>
+      </div>
+
+      <div class="proj-card" style="--accent:#4fc8b0">
+        <div class="proj-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a9 9 0 100 18 9 9 0 000-18zM12 8v4l3 3"/></svg>
+        </div>
+        <h3>Sistema para Consultório Médico</h3>
+        <p>Cadastro e gerenciamento de pacientes e consultas com persistência em MySQL, focado em estrutura de dados eficiente e fluxo clínico organizado.</p>
+        <div class="proj-tags"><span class="tag">Java</span><span class="tag">Spring</span><span class="tag">MySQL</span></div>
+        <a class="proj-link" href="https://github.com/VictorMorais777/Sistema-de-Consulta-Medica" target="_blank" rel="noopener">Ver código →</a>
+      </div>
+
+      <div class="proj-card" style="--accent:#f2a65a">
+        <div class="proj-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-6 9 6v11a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"/></svg>
+        </div>
+        <h3>Airbnb Clone</h3>
+        <p>Clone completo com Next.js, React e TypeScript, arquitetura baseada em componentes reutilizáveis, consumo de API REST e layout responsivo em Tailwind.</p>
+        <div class="proj-tags"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Tailwind</span></div>
+        <a class="proj-link" href="https://github.com/VictorMorais777/Airbnb" target="_blank" rel="noopener">Ver código →</a>
+      </div>
+
+      <div class="proj-card" style="--accent:#4fc8b0">
+        <div class="proj-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+        </div>
+        <h3>Conversor de Arquivos</h3>
+        <p>Desktop em Java/JavaFX para converter PDF, Word, Excel, PowerPoint e imagens via LibreOffice headless, com detecção automática de formato via Apache Tika.</p>
+        <div class="proj-tags"><span class="tag">Java</span><span class="tag">JavaFX</span><span class="tag">Maven</span></div>
+        <a class="proj-link" href="https://github.com/VictorMorais777/conversor-arquivos" target="_blank" rel="noopener">Ver código →</a>
+      </div>
+
+      <div class="proj-card" style="--accent:#f2a65a">
+        <div class="proj-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2h8l1 7a5 5 0 01-5 6 5 5 0 01-5-6z"/><path d="M11 15v7M9 22h6"/></svg>
+        </div>
+        <h3>Sistema de Adega — Freelance</h3>
+        <p>Gestão desktop para adega/bar com JavaFX e SQLite: vendas por copo e garrafa, controle de estoque e múltiplas formas de pagamento.</p>
+        <div class="proj-tags"><span class="tag">Java</span><span class="tag">JavaFX</span><span class="tag">SQLite</span></div>
+        <a class="proj-link" href="https://github.com/VictorMorais777/sistema-adega-freela" target="_blank" rel="noopener">Ver código →</a>
+      </div>
+
+      <div class="proj-card" style="--accent:#4fc8b0">
+        <div class="proj-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7M4 19h16"/></svg>
+        </div>
+        <h3>Disciplina de Inteligência Artificial</h3>
+        <p>Exercícios práticos de IA em Python: estruturas de dados, cálculos estatísticos, classificação com SVM e visualização de dados, desenvolvidos no Google Colab.</p>
+        <div class="proj-tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Scikit-Learn</span><span class="tag">SVM</span></div>
+        <a class="proj-link" href="https://github.com/VictorMorais777/Disciplina-de-Inteligencia-Artificial" target="_blank" rel="noopener">Ver código →</a>
+      </div>
+
+      <div class="proj-card" style="--accent:#f2a65a">
+        <div class="proj-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <h3>Saturn Habit Tracker</h3>
+        <p>Aplicação full stack para gerenciamento de hábitos: metas, progresso, sequências e interação social, com sugestões personalizadas via Google Gemini. Em desenvolvimento.</p>
+        <div class="proj-tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">React</span><span class="tag">PostgreSQL</span></div>
+        <a class="proj-link" href="https://github.com/VictorMorais777/personal-habit-tracker" target="_blank" rel="noopener">Ver código →</a>
+      </div>
+
+      <div class="proj-card" style="--accent:#4fc8b0">
+        <div class="proj-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-7-7 18-3-7-8-4z"/></svg>
+        </div>
+        <h3>Agente de Imóveis — IA</h3>
+        <p>Agente inteligente no Telegram que interpreta pedidos em linguagem natural via Google Gemini, filtra oportunidades e monitora novos anúncios imobiliários automaticamente.</p>
+        <div class="proj-tags"><span class="tag">Python</span><span class="tag">Google Gemini API</span><span class="tag">SQLite</span><span class="tag">Telegram Bot</span></div>
+        <a class="proj-link" href="https://github.com/VictorMorais777/Agente-de-Imoveis--IA" target="_blank" rel="noopener">Ver código →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="certificacoes" class="wrap">
+    <h2>Certificações</h2>
+    <div class="cert-list">
+      <div class="cert-item"><span>Web Frontend Completo: HTML, CSS, JS, TS, React e Next</span><a href="IMG/webfront.jpg" target="_blank">Ver certificado →</a></div>
+      <div class="cert-item"><span>Introdução à Análise de Dados — Microsoft Power BI</span><a href="IMG/dadospower.jpg" target="_blank">Ver certificado →</a></div>
+      <div class="cert-item"><span>Microsoft Excel 2016 — Avançado</span><a href="IMG/microexcel.jpg" target="_blank">Ver certificado →</a></div>
+      <div class="cert-item"><span>Java Completo — Programação Orientada a Objetos + Projetos</span><a href="IMG/certificadoJava.png" target="_blank">Ver certificado →</a></div>
+    </div>
+  </section>
+
+  <section id="contato" class="wrap">
+    <div class="contact-box">
+      <h2>Vamos <span>conversar?</span></h2>
+      <p style="margin:0 auto;">Aberto a oportunidades, estágios e projetos freelance. Me chama por e-mail ou pelo LinkedIn.</p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:joaovictrr6@gmail.com">Enviar e-mail</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/joão-victor-da-silva-de-morais" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/VictorMorais777" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 João Victor da Silva de Morais.</footer>
+
+<script>
+  var themeToggle = document.getElementById('themeToggle');
+  function applyTheme(theme){
+    if(theme === 'light'){
+      document.body.classList.add('light-mode');
+      themeToggle.textContent = '☀️';
+    } else {
+      document.body.classList.remove('light-mode');
+      themeToggle.textContent = '🌙';
+    }
+  }
+  applyTheme(localStorage.getItem('theme') || 'dark');
+  themeToggle.addEventListener('click', function(){
+    var isLight = document.body.classList.contains('light-mode');
+    var newTheme = isLight ? 'dark' : 'light';
+    applyTheme(newTheme);
+    localStorage.setItem('theme', newTheme);
+  });
+
+  document.getElementById('navToggle').addEventListener('click', function(){
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+  document.querySelectorAll('.nav-links a').forEach(function(a){
+    a.addEventListener('click', function(){ document.getElementById('navLinks').classList.remove('open'); });
+  });
+</script>
 </body>
 </html>
